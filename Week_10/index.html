@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Experiment 10 - S3 Upload Logger</title>
+</head>
+<body>
+  <h3>S3 Object Upload Logger</h3>
+  <form id="uploadForm">
+    <input id="bucket" type="text" placeholder="Bucket name" required>
+    <input id="key" type="text" placeholder="Object key (e.g. notes.txt)" required>
+    <button type="submit">Log Upload</button>
+  </form>
+  <pre id="output"></pre>
+
+  <script>
+    document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const res = await fetch("/api/log-upload", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          bucket: document.getElementById("bucket").value,
+          key: document.getElementById("key").value
+        })
+      });
+      document.getElementById("output").textContent = JSON.stringify(await res.json(), null, 2);
+    });
+  </script>
+</body>
+</html>
